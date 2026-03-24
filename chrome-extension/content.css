@@ -1,0 +1,258 @@
+/* content.css - Smart Code Debugger UI */
+
+/* -------------------------------------
+   1. FLOATING ICON
+------------------------------------- */
+.scd-floating-icon {
+  all: initial;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  z-index: 2147483646; /* High z-index to stay above everything */
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+  user-select: none;
+}
+
+.scd-floating-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.scd-floating-icon:active {
+  transform: scale(0.95);
+}
+
+.scd-icon-emoji {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Tooltip */
+.scd-tooltip {
+  all: initial;
+  position: absolute;
+  right: 70px;
+  background: #1e1e1e;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, transform 0.2s;
+  transform: translateX(10px);
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.scd-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 5px 0 5px 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #1e1e1e;
+}
+
+.scd-floating-icon:hover .scd-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* -------------------------------------
+   2. SIDE PANEL
+------------------------------------- */
+.scd-side-panel {
+  all: initial;
+  position: fixed;
+  top: 0;
+  right: -380px; /* Hidden initially */
+  width: 360px;
+  height: 100vh;
+  background-color: #1e1e1e;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: #e1e4e8;
+}
+
+.scd-side-panel.scd-open {
+  right: 0;
+}
+
+/* Header */
+.scd-header {
+  padding: 20px;
+  background-color: #252526;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.scd-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scd-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.scd-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #4CAF50;
+  font-weight: 500;
+}
+
+.scd-close-btn {
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.scd-close-btn:hover {
+  color: #fff;
+}
+
+/* Body Content Area */
+.scd-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Custom Scrollbar for Panel */
+.scd-body::-webkit-scrollbar {
+  width: 8px;
+}
+.scd-body::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+.scd-body::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+.scd-body::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Cards & Sections */
+.scd-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scd-section-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scd-card {
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #3a3a3a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.scd-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+}
+
+/* Complexity Specifics */
+.scd-complexity-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: #58a6ff; /* Blue accent for complexity */
+  letter-spacing: 1px;
+}
+
+/* Loading State */
+.scd-loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  color: #8b949e;
+}
+
+.scd-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(76, 175, 80, 0.2);
+  border-top-color: #4CAF50;
+  border-radius: 50%;
+  animation: scd-spin 1s linear infinite;
+}
+
+@keyframes scd-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error State */
+.scd-error-card {
+  background-color: rgba(248, 81, 73, 0.1);
+  border: 1px solid rgba(248, 81, 73, 0.4);
+  color: #ff7b72;
+}
+
+/* Quality Score */
+.scd-score-badge {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.scd-score-high { background: rgba(46, 160, 67, 0.15); color: #4CAF50; border: 1px solid #4CAF50;}
+.scd-score-medium { background: rgba(210, 153, 34, 0.15); color: #d29922; border: 1px solid #d29922;}
+.scd-score-low { background: rgba(248, 81, 73, 0.15); color: #f85149; border: 1px solid #f85149;}
